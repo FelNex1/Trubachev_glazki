@@ -1,0 +1,141 @@
+﻿<Page x:Class="Trubachev_glazki.AddEditPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Trubachev_glazki"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="AddEditPage" FontFamily="Century Gothic">
+    
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="auto"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1000"></ColumnDefinition>
+            <ColumnDefinition Width="auto"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Grid.Row="0" Orientation="Horizontal">
+            <TextBlock Text="Наименование" FontSize="15" Height="20" MinWidth="120" Width="auto" Margin="5"></TextBlock>
+            <TextBox Text="{Binding Title}" FontSize="15" Height="20" Width="400"></TextBox>
+        </StackPanel>
+        <StackPanel Grid.Column="0" Grid.Row="1" Orientation="Horizontal">
+            <TextBlock Text="Адрес" FontSize="15" Height="20" MinWidth="120" Width="auto" Margin="5"></TextBlock>
+            <TextBox Text="{Binding Address}" FontSize="15" Height="20" Width="500"></TextBox>
+        </StackPanel>
+        <StackPanel Grid.Column="0" Grid.Row="2" Orientation="Horizontal">
+            <TextBlock Text="Директор" FontSize="15" Height="20" MinWidth="120" Width="auto" Margin="5"></TextBlock>
+            <TextBox Text="{Binding DirectorName}" FontSize="15" Height="20" Width="400"></TextBox>
+        </StackPanel>
+        <StackPanel Grid.Column="0" Grid.Row="3" Orientation="Vertical" Grid.RowSpan="4">
+            <TextBlock Text="Логотип" FontSize="15" Height="20" MinWidth="120" Width="auto" Margin="5"></TextBlock>
+            <Image Name="Logo" Width="300" Grid.Column="0" Grid.RowSpan="4" Stretch="UniformToFill" HorizontalAlignment="Center">
+            </Image>
+            <Button Content="Изменить" Name="ChangePictureBtn" Click="ChangePicBtn_Click"></Button>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Grid.Row="0" Orientation="Horizontal">
+            <TextBlock Text="Тип агента" FontSize="15" Height="20" Width="100" Margin="5"></TextBlock>
+            <ComboBox Height="25"  Name="ComboTypeAgent" SelectedValuePath="Tag" SelectedValue="{Binding AgentTypeID, Mode=TwoWay}">
+                <TextBlock Tag="1"  Text="МФО"/>
+                <TextBlock Tag="2" Text="ООО"/>
+                <TextBlock Tag="3" Text="ЗАО"/>
+                <TextBlock Tag="4" Text="МКК"/>
+                <TextBlock Tag="5" Text="ОАО"/>
+                <TextBlock Tag="6" Text="ПАО"/>
+            </ComboBox>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="1" Orientation="Horizontal">
+            <TextBlock Text="Приоритет" FontSize="15" Height="20" Width="100" Margin="5"></TextBlock>
+            <TextBox Text="{Binding Priority}" FontSize="15" Height="20" Width="100"></TextBox>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="2" Orientation="Horizontal">
+            <TextBlock Text="ИНН" FontSize="15" Height="20" Width="100" Margin="5"></TextBlock>
+            <TextBox Text="{Binding INN}" FontSize="15" Height="20" Width="100"></TextBox>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="3" Orientation="Horizontal">
+            <TextBlock Text="КПП" FontSize="15" Height="20" Width="100" Margin="5"></TextBlock>
+            <TextBox Text="{Binding KPP}" FontSize="15" Height="20" Width="100"></TextBox>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="4" Orientation="Horizontal">
+            <TextBlock Text="Телефон" FontSize="15" Height="20" Width="100" Margin="5"></TextBlock>
+            <TextBox Text="{Binding Phone}" FontSize="15" Height="20" Width="200"></TextBox>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="5" Orientation="Horizontal">
+            <TextBlock Text="e-mail" FontSize="15" Height="20" Width="100" Margin="5"></TextBlock>
+            <TextBox Text="{Binding Email}" FontSize="15" Height="20" Width="200"></TextBox>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="6" Orientation="Horizontal">
+            <Button Content="Сохранить" Name="SaveBtn" Click="SaveBtn_Click" Margin="5" Grid.Row="6" ></Button>
+            <Button Content="Удалить" Name="DelBtn" Click="DelBtn_Click" Margin="5" Grid.Row="6" Opacity="{Binding ID}"></Button>
+        </StackPanel>
+        <Border Grid.Row="7" Grid.Column="0"  BorderBrush="Gray" BorderThickness="1" Margin="10" Padding="10" Background="#F0F0F0">
+            <StackPanel>
+                <TextBlock Text="История продаж" FontSize="18" FontWeight="Bold" Margin="0 0 0 10"/>
+                <Border BorderBrush="DarkGray" BorderThickness="1" Padding="10" Margin="0 0 0 10" Background="White">
+                    <StackPanel>
+                        <TextBlock Text="Добавить новую продажу" FontSize="14" FontWeight="Bold" Margin="0 0 0 10"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0" Text="Продукт:" VerticalAlignment="Center" Margin="5"/>
+                            <ComboBox Grid.Column="1" Name="ProductComboBox" Height="30" Margin="5"
+          DisplayMemberPath="Title" IsEditable="True" 
+          KeyUp="ProductComboBox_KeyUp"/>
+
+                            <TextBlock Grid.Column="2" Text="Кол-во:" VerticalAlignment="Center" Margin="5"/>
+                            <TextBox Grid.Column="3" Name="CountTextBox" Height="30" Margin="5"/>
+
+                            <TextBlock Grid.Column="4" Text="Дата:" VerticalAlignment="Center" Margin="5"/>
+                            <DatePicker Grid.Column="5" Name="SaleDatePicker" Height="30" Margin="5"/>
+
+                            <Button Grid.Column="6" Content="Добавить" Name="AddSaleBtn" 
+                                        Width="100" Height="35" Margin="5" Click="AddSaleBtn_Click" 
+                                        />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <ListView Name="SalesListView" MinHeight="150" MaxHeight="300" Margin="0,5">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Продукт" Width="350" DisplayMemberBinding="{Binding Product.Title}"/>
+                            <GridViewColumn Header="Дата" Width="auto">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding SaleDate, StringFormat='dd.MM.yyyy'}"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Количество" Width="80" DisplayMemberBinding="{Binding ProductCount}"/>
+                            <GridViewColumn Header="" Width="100">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="Удалить" Name="DeleteSaleBtn" Tag="{Binding}" 
+                                                    Click="DeleteSaleBtn_Click" 
+                                                    Width="80" Height="25"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>
